@@ -1,0 +1,26 @@
+groups:
+  - name: self-healing-alerts
+    rules:
+
+      # Alert when NGINX is not responding
+      - alert: NGINXDown
+        expr: probe_success{job="nginx-health"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "NGINX service is down"
+          description: "NGINX HTTP health check has failed."
+
+      # Alert when EC2 CPU usage exceeds 90%
+      - alert: HighCPUUsage
+        expr: |
+          100 * (1 - avg by(instance) (
+            rate(node_cpu_seconds_total{mode="idle"}[5m])
+          )) > 90
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage detected"
+          description: "EC2 CPU usage has exceeded 90%."
