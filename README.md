@@ -243,6 +243,23 @@ failed=0
 
 **Result:** The automated NGINX recovery workflow completed successfully without manual service restart.
 
+## 📸 Project Screenshots
+
+### Prometheus Monitoring
+![Prometheus Monitoring](Screenshots/prometheus-alerts.png)
+
+### Alertmanager Dashboard
+![Alertmanager Dashboard](Screenshots/alertmanager-dashboard.png)
+
+### Flask Webhook Output
+![Flask Webhook](Screenshots/Flask-Output.png)
+
+### Webhook Execution Logs
+![Webhook Logs](Screenshots/webhook%20logs.png)
+
+### Ansible Automated Recovery
+![Ansible Recovery](Screenshots/ansible-recovery-success.png)
+
 ## Security Considerations
 
 - Monitoring services are bound to localhost rather than exposed publicly.
