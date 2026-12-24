@@ -20,41 +20,28 @@ This project implements an automated self-healing mechanism that detects failure
 
 ## Architecture
 
-```text
-                 AWS EC2 - Ubuntu
-                         |
-                         v
-                    NGINX Server
-                         |
-                         v
-                  Blackbox Exporter
-                         |
-                         v
-                    Prometheus
-                         |
-                    Alert Rules
-                         |
-                         v
-                   Alertmanager
-                         |
-                   Webhook Request
-                         |
-                         v
-                  Python Flask App
-                         |
-                         v
-                    Ansible
-                         |
-                   Recovery Playbook
-                         |
-                         v
-                   Restart NGINX
-                         |
-                         v
-                  Health Verification
-                         |
-                         v
-                   Service Restored
+```mermaid
+flowchart TD
+    A["AWS EC2 - Ubuntu"] --> B["NGINX Web Server"]
+
+    B --> C["Blackbox Exporter"]
+    C --> D["Prometheus"]
+
+    E["Node Exporter"] --> D
+
+    D --> F["Alert Rules"]
+    F --> G["Alertmanager"]
+
+    G --> H["Python Flask Webhook"]
+    H --> I["Ansible Recovery Playbook"]
+    I --> J["Restart NGINX"]
+    J --> K["Health Verification"]
+    K --> L["Service Restored"]
+
+    style D fill:#e65252,color:#fff
+    style G fill:#e68a35,color:#fff
+    style H fill:#3776ab,color:#fff
+    style I fill:#333,color:#fff
 ```
 
 ## Automated Recovery Workflow
